@@ -36,9 +36,9 @@ void main() {
         ..index.equals(2)
         ..value.equals('x');
       check(insert.toString()).equals('Insert(2, x)');
-      check(insert == Insert<String>(2, 'x')).isTrue();
-      check(insert == Insert<String>(3, 'x')).isFalse();
-      check(insert == Insert<String>(2, 'y')).isFalse();
+      check(insert == Insert<String>(2, 'x')).isTrue;
+      check(insert == Insert<String>(3, 'x')).isFalse;
+      check(insert == Insert<String>(2, 'y')).isFalse;
       check(insert.hashCode).equals(Insert<String>(2, 'x').hashCode);
 
       final op = insert as Operation<String>;
@@ -49,8 +49,8 @@ void main() {
       final remove = Remove<String>(3);
       check(remove).index.equals(3);
       check(remove.toString()).equals('Remove(3)');
-      check(remove == Remove<String>(3)).isTrue();
-      check(remove == Remove<String>(4)).isFalse();
+      check(remove == Remove<String>(3)).isTrue;
+      check(remove == Remove<String>(4)).isFalse;
       check(remove.hashCode).equals(Remove<String>(3).hashCode);
 
       final op = remove as Operation<String>;
@@ -66,7 +66,7 @@ void main() {
           final newList = values.take(size).toList();
           final operations = diffList(oldList, newList);
           checkApplication(oldList, newList, operations);
-          check(operations).isEmpty();
+          check(operations).isEmpty;
         });
       }
     });

@@ -13,14 +13,14 @@ extension OperationChecks<T> on Subject<Operation<T>> {
 /// Extension on [Subject] of [Insert] providing domain-specific checks.
 extension InsertChecks<T> on Subject<Insert<T>> {
   /// Extracts the index of insertion.
-  Subject<int> get index => has((op) => op.index, 'index');
+  Subject<int> get index => has('index', (op) => op.index);
 
   /// Extracts the inserted value.
-  Subject<T> get value => has((op) => op.value, 'value');
+  Subject<T> get value => has('value', (op) => op.value);
 }
 
 /// Extension on [Subject] of [Remove] providing domain-specific checks.
 extension RemoveChecks<T> on Subject<Remove<T>> {
   /// Extracts the index of removal.
-  Subject<int> get index => has((op) => op.index, 'index');
+  Subject<int> get index => has('index', (op) => op.index);
 }
