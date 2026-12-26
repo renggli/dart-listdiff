@@ -59,6 +59,16 @@ void main() {
   });
 
   group('diff', () {
+    test('lists with repeated values', () {
+      for (final (oldList, newList) in [
+        ([0, 1, 1, 1], [2]),
+        ([1, 1], [1]),
+        ([1, 2, 1], [1, 1, 2]),
+        ([2, 2], [3, 2, 2, 2]),
+      ]) {
+        checkApplication(oldList, newList, diffList(oldList, newList));
+      }
+    });
     group('identical input and output', () {
       for (var size = 0; size < maxSize; size++) {
         test('size = $size', () {

@@ -80,28 +80,26 @@ List<Operation<T>> diffList<T>(
   getKey ??= (T value) => value.hashCode.toString();
 
   final oldKeyIndex = getKeyIndex(oldList, getKey);
-  final newKeyIndex = getKeyIndex(newList, getKey);
 
-  // first pass to check item in old list: if it's removed or not
-  final children = oldKeyIndex.keys.map((oldKey) {
-    if (newKeyIndex.containsKey(oldKey)) {
-      return newList[newKeyIndex[oldKey]!];
-    } else {
-      return null;
-    }
-  }).toList();
+  // how often each key still has to be matched, keys can repeat
+  final unmatched = <String, int>{};
+  for (final item in newList) {
+    final key = getKey(item);
+    unmatched[key] = (unmatched[key] ?? 0) + 1;
+  }
 
   final operations = <Operation<T>>[];
-  final simulateList = children.toList();
+  final simulateList = <T>[];
 
-  // remove items no longer exist
-  var k = 0;
-  while (k < simulateList.length) {
-    if (simulateList[k] == null) {
-      operations.add(Remove(k));
-      simulateList.removeAt(k);
+  // first pass: remove items no longer exist
+  for (final item in oldList) {
+    final key = getKey(item);
+    final count = unmatched[key] ?? 0;
+    if (count > 0) {
+      unmatched[key] = count - 1;
+      simulateList.add(item);
     } else {
-      k++;
+      operations.add(Remove(simulateList.length));
     }
   }
 
@@ -112,7 +110,7 @@ List<Operation<T>> diffList<T>(
     final item = newList[i];
     final itemKey = getKey(item);
     if (j < simulateList.length) {
-      final simulateItem = simulateList[j] as T;
+      final simulateItem = simulateList[j];
       final simulateItemKey = getKey(simulateItem);
 
       if (itemKey == simulateItemKey) {
@@ -125,7 +123,7 @@ List<Operation<T>> diffList<T>(
           // if remove current simulateItem make item in right place
           // then just remove it
           final nextItemKey = j + 1 < simulateList.length
-              ? getKey(simulateList[j + 1] as T)
+              ? getKey(simulateList[j + 1])
               : null;
           if (nextItemKey == itemKey) {
             operations.add(Remove(i));
